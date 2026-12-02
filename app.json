@@ -1,25 +1,63 @@
 {
   "expo": {
-    "name": "hero-fincorp-app",
+    "name": "Hero FinCorp",
     "slug": "hero-fincorp-app",
+    "scheme": "herofincorp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Authenticate quickly and securely into your Hero FinCorp account using Face ID.",
+        "NSCameraUsageDescription": "Capture selfie and complete Video KYC verification.",
+        "NSMicrophoneUsageDescription": "Record audio during Video KYC verification.",
+        "LSApplicationQueriesSchemes": [
+          "upi",
+          "tez",
+          "gpay",
+          "phonepe",
+          "paytmmp",
+          "bhim"
+        ]
+      }
     },
     "android": {
+      "package": "com.herofincorp.devapp",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#E31837",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Hero FinCorp to use Face ID for quick MPIN-free login."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Hero FinCorp to access your camera for Selfie KYC and Video KYC.",
+          "microphonePermission": "Allow Hero FinCorp to access your microphone for Video KYC.",
+          "recordAudioAndroid": true
+        }
+      ]
+    ]
   }
 }
